@@ -15,18 +15,22 @@ The easiest way to bootstrap a working executable is to build from source by run
 Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
 
 #####Windows:
-
+```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
 % cd AdminApiMonitor
 % ./install.sh
 ... follow in-terminal instructions ...
+```
 
 #####Non-Windows (bash terminal):
 
+```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
 % cd AdminApiMonitor
 % ./install.bat
 ... follow in-terminal instructions...
+```
+
 Installing an executable jar file requires the following three configurations be provided: 
 
 1. XAP grid info

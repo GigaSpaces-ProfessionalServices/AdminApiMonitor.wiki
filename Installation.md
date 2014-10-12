@@ -8,8 +8,11 @@ Individual configurations are identical for jar file or Processing Unit runtimes
 
 A minimal executable jar file installation consists of the jar file itself, three configuration files, and a target directory into which log output will be deposited.
 
-#####Interactive installer scripts
-The easiest way to bootstrap a working executable is to build from source by allowing one of the "installation scripts" to run. They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/install.bat) and [non-Windows](/GigaSpaces-ProfessionalSerivces/AdminApiMonitor/install.sh).
+#####Installer scripts
+
+The easiest way to bootstrap a working executable is to build from source by running one of the "installation scripts". They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/install.bat) and [non-Windows](/GigaSpaces-ProfessionalSerivces/AdminApiMonitor/install.sh).
+
+Both scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
 
 Installing an executable jar file requires the following three configurations be provided: 
 

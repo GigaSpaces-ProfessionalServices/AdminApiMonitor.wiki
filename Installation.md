@@ -2,8 +2,6 @@
 
 AdminApiMonitor can be run in one of two ways: As a stand-alone executable jar file (java process) or as a managed [Processing Unit](http://docs.gigaspaces.com/xap100/the-processing-unit-overview.html).
 
-Individual configurations are identical for jar file or Processing Unit runtimes.
-
 We describe the following means of setting up your Monitor installation:
 
 1. [Installer Script](#installer-script)
@@ -98,6 +96,8 @@ java -Dproperties=%MONITOR_DIR%\admin-api.properties -Dlog.file=%LOG_DIR%\monito
 ```
 
 ####Processing Unit deployment
+
+Individual configurations are identical for jar file or Processing Unit runtimes.
 
 (***Under construction***)
 

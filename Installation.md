@@ -18,8 +18,7 @@ Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/gui
 ```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
 % cd AdminApiMonitor
-% ./install.sh
-... follow in-terminal instructions ...
+% run install.bat :: Follow on-screen instructions.
 ```
 
 #####Non-Windows (bash terminal):
@@ -27,8 +26,7 @@ Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/gui
 ```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
 % cd AdminApiMonitor
-% ./install.bat
-... follow in-terminal instructions...
+% ./install.sh # follow in-terminal instructions
 ```
 
 Installing an executable jar file requires the following three configurations be provided: 

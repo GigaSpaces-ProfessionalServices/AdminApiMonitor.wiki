@@ -4,6 +4,13 @@ AdminApiMonitor can be run in one of two ways: As a stand-alone executable jar f
 
 Individual configurations are identical for jar file or Processing Unit runtimes.
 
+We describe the following means of setting up your Monitor installation:
+
+1. [Installer Script](#installer-script)
+1. [Manual Installation](#manual-installation)
+1. [Processing Unit Deployment](#processing-unit-deployment)
+1. [Advanced Configurations](#advanced-configurations)
+
 ###Executable jar file deployment
 
 A minimal executable jar file installation consists of the jar file itself, three configuration files, and a target directory into which log output will be deposited.
@@ -24,7 +31,6 @@ At the end of the process, an installation directory will exist containing the e
 ```
 
 ######Non-Windows (bash terminal):
-
 ```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
 % cd AdminApiMonitor
@@ -105,6 +111,6 @@ Add the following directives to a script that get calls during GSC start-up:
 GSC_JAVA_OPTIONS="${GSC_JAVA_OPTIONS} -Dproperties=$CONF_DIR\admin-api.properties -Dlog.file=${CONF_DIR}\monitor.csv -Dlogback.configurationFile=${CONF_DIR}\logback-csv.xml -Daam.args=c"
 ```
 
-####Advanced deployments
+####Advanced Configurations
 
 Configuration for distributed time series databases like [Carbon](http://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) is beyond the scope of this documentation. 

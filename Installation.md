@@ -10,10 +10,23 @@ A minimal executable jar file installation consists of the jar file itself, thre
 
 #####Installer scripts
 
-The easiest way to bootstrap a working executable is to build from source by running one of the "installation scripts". They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.bat) and [non-Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.sh).
+The easiest way to bootstrap a working executable is to build from source by running one of the interactive installer scripts. They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.bat) and [non-Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.sh).
 
-Both scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
+Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
 
+#####Windows:
+
+% git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
+% cd AdminApiMonitor
+% ./install.sh
+... follow in-terminal instructions ...
+
+#####Non-Windows (bash terminal):
+
+% git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
+% cd AdminApiMonitor
+% ./install.bat
+... follow in-terminal instructions...
 Installing an executable jar file requires the following three configurations be provided: 
 
 1. XAP grid info

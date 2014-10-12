@@ -52,3 +52,9 @@ Metrics can be reported one metric at a time or in CSV mode (many metrics on one
 Alternatively, the output is [configured](http://logback.qos.ch/manual/configuration.html) using a logback appender. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. In such a case the configuration should be passed to the executable as follows: `-Dlogback.configurationFile=/path/to/config.xml`. (The name of the file is not important.)
 
 Configuration for output to metrics databases like [Carbon](https://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) are available, as well.
+
+#####Alerts configuration
+
+Alerts must be configured, even if they are not being used. Passing an [alerts configuration file](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/alerts-config.xml) to the JVM is accomplished using the `alerts.config` property, which must point to a fully-qualified file path. `-Dalerts.reporting=true` enables the alerts.
+
+Both of these properties may be set in the properties file described in the XAP info section, immediately above.

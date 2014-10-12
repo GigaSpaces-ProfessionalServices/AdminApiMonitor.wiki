@@ -33,28 +33,55 @@ At the end of the process, an installation directory will exist containing the e
 
 ####Manual installation
 
-Installing an executable jar file requires the following three configurations be provided: 
+#####Step 1: Download the latest build
 
-1. XAP grid info
-1. Metric output
-1. Alerts configuration (see issue [#40](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues/40))
+Downloads are available at [this directory](https://repository-jasonnerothin.forge.cloudbees.com/release/com/gigaspaces/sbp/AdminApiMonitor/). 
 
-#####XAP grid info
+Production-quality versions have the name 1.0-mX where X is the milestone version tracked on the [issues page](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues). Download the milestone you wish (latest is usually the greatest). Be sure you are downloading the file named `AdminApiMonitor-1.0-mX-**executable**.jar`.
+
+**Note:** We currently only build against a single version of XAP. Check [here](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/pom.xml#L10) for the version info. 
+
+**Note:** Do not choose release version 1.0-m16. [It's versioned incorrectly.](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues/42)
+
+#####Step 2: Provide JVM properties 
 
 Information about XAP grid setup and some other details are stored in a simple properties file. A well-documented example is available [here](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/properties/admin_api_simple.properties).
 
-Grid info should be passed to the executable as follows: `-Dproperties=/full/path/to/admin_api.properties`. (The name of the file is not important.)
+Grid info should be passed to the executable as follows:
 
-#####Metric output
+```
+-Dproperties=/full/path/to/admin_api.properties
+```
+(The name of the file is not important.)
+
+#####Step 3: Metric output
 
 Metrics can be reported one metric at a time or in CSV mode (many metrics on one comma-separated line). If CSV mode is desired, the the `-c` param should be passed to the java virtual machine.
 
-Alternatively, the output is [configured](http://logback.qos.ch/manual/configuration.html) using a logback appender. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. In such a case the configuration should be passed to the executable as follows: `-Dlogback.configurationFile=/path/to/config.xml`. (The name of the file is not important.)
+The output format is always [configured](http://logback.qos.ch/manual/configuration.html) using a logback appender.
+
+In non-CSV cases, the behavior of the appender may also be configured. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. 
+
+Pass your file to the JVM as follows:
+
+```
+-Dlogback.configurationFile=/path/to/config.xml`. 
+```
+(The name of the file is not important.)
 
 Configuration for output to metrics databases like [Carbon](https://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) are available, as well.
 
 #####Alerts configuration
 
-Alerts must be configured, even if they are not being used. Passing an [alerts configuration file](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/alerts-config.xml) to the JVM is accomplished using the `alerts.config` property, which must point to a fully-qualified file path. `-Dalerts.reporting=true` enables the alerts.
+Alerts must be configured, even if they are not being used. Passing an [alerts configuration file](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/alerts-config.xml) to the JVM is accomplished using the `alerts.config` property, which must point to a fully-qualified file path:
 
-Both of these properties may be set in the properties file described in the [XAP Grid Info section](#xap-grid-info).
+```
+-Dalerts.config=/full/path/to/alerts.xml
+```
+
+(The name of this file does not matter.)
+
+To enable alerts:
+```-Dalerts.reporting=true```
+
+Either of these properties may alternatively be set in the properties file described in the [XAP Grid Info section](#xap-grid-info).

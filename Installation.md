@@ -57,4 +57,4 @@ Configuration for output to metrics databases like [Carbon](https://graphite.rea
 
 Alerts must be configured, even if they are not being used. Passing an [alerts configuration file](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/alerts-config.xml) to the JVM is accomplished using the `alerts.config` property, which must point to a fully-qualified file path. `-Dalerts.reporting=true` enables the alerts.
 
-Both of these properties may be set in the properties file described in the XAP info section, immediately above.
+Both of these properties may be set in the properties file described in the [XAP Grid Info section](#xap-grid-info).

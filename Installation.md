@@ -62,7 +62,7 @@ Grid info should be passed to the executable as follows:
 
 Metrics can be reported one metric at a time or in CSV mode (many metrics on one comma-separated line). If CSV mode is desired, the the `-c` param should be passed to the java virtual machine.
 
-The output format is always [configured](http://logback.qos.ch/manual/configuration.html) using a logback appender.
+The output format is always determined by a logback configuration file. [Logback configuration documentation is given here.](http://logback.qos.ch/manual/configuration.html)
 
 In non-CSV cases, the behavior of the appender may also be configured. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. 
 

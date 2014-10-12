@@ -54,7 +54,7 @@ Grid info should be passed to the executable as follows:
 ```
 (The name of the file is not important.)
 
-#####Step 3: Metric output
+#####Step 3: Configure the logger
 
 Metrics can be reported one metric at a time or in CSV mode (many metrics on one comma-separated line). If CSV mode is desired, the the `-c` param should be passed to the java virtual machine.
 
@@ -63,7 +63,6 @@ The output format is always [configured](http://logback.qos.ch/manual/configurat
 In non-CSV cases, the behavior of the appender may also be configured. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. 
 
 Pass your file to the JVM as follows:
-
 ```
 -Dlogback.configurationFile=/path/to/config.xml`. 
 ```
@@ -71,17 +70,23 @@ Pass your file to the JVM as follows:
 
 Configuration for output to metrics databases like [Carbon](https://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) are available, as well.
 
-#####Alerts configuration
+#####Step 4: Configure alerts
 
 Alerts must be configured, even if they are not being used. Passing an [alerts configuration file](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/alerts-config.xml) to the JVM is accomplished using the `alerts.config` property, which must point to a fully-qualified file path:
-
 ```
 -Dalerts.config=/full/path/to/alerts.xml
 ```
-
 (The name of this file does not matter.)
 
 To enable alerts:
-```-Dalerts.reporting=true```
+```
+-Dalerts.reporting=true
+```
 
 Either of these properties may alternatively be set in the properties file described in the [XAP Grid Info section](#xap-grid-info).
+
+######Step 5: Put it all in a run script
+
+```
+java -Dproperties=%MONITOR_DIR%\admin-api.properties -Dlog.file=%LOG_DIR%\monitor.csv -Dlogback.configurationFile=%MONITOR_DIR%\logback-csv.xml -jar AdminApiMonitor-1.0-mX-executable.jar -c
+```

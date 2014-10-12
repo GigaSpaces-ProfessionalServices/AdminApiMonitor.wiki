@@ -7,6 +7,7 @@ The configuration is identical for jar file or Processing Unit runtimes.
 ###Executable jar file
 
 Installing an executable jar file requires the following three configurations: 
-1. XAP grid
+
+1. XAP grid info
 1. Metric output
 1. Alerts configuration (see issue [#40](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues/40))

@@ -4,7 +4,7 @@ AdminApiMonitor can be run in one of two ways: As a stand-alone executable jar f
 
 Individual configurations are identical for jar file or Processing Unit runtimes.
 
-###Executable jar file
+###Executable jar file deployment
 
 A minimal executable jar file installation consists of the jar file itself, three configuration files, and a target directory into which log output will be deposited.
 
@@ -83,10 +83,18 @@ To enable alerts:
 -Dalerts.reporting=true
 ```
 
-Either of these properties may alternatively be set in the properties file described in the [XAP Grid Info section](#xap-grid-info).
+Either of these properties may alternatively be set in the properties file described in the [above](#step-2-provide-jvm-properties).
 
 ######Step 5: Put it all in a run script
 
 ```
 java -Dproperties=%MONITOR_DIR%\admin-api.properties -Dlog.file=%LOG_DIR%\monitor.csv -Dlogback.configurationFile=%MONITOR_DIR%\logback-csv.xml -jar AdminApiMonitor-1.0-mX-executable.jar -c
 ```
+
+####Processing Unit deployment
+
+***Under construction***
+
+####Advanced configurations
+
+Configuration for distributed time series databases like [Carbon](http://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) is beyond the scope of this documentation. 

@@ -2,7 +2,7 @@
 
 AdminApiMonitor can be run in one of two ways: As a stand-alone executable jar file (java process) or as a managed [Processing Unit](http://docs.gigaspaces.com/xap100/the-processing-unit-overview.html).
 
-The configuration is identical for jar file or Processing Unit runtimes.
+Individual configurations are identical for jar file or Processing Unit runtimes, though the mechanism for providing the configuration to the runtime differs slightly. (Providing the monitor executable with the relevant configuration files is different than telling the Processing Unit where to find the same files; the files can be identical, however.)
 
 ###Executable jar file
 

@@ -19,8 +19,6 @@ A minimal executable jar file installation consists of the jar file itself, thre
 
 Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
 
-At the end of the process, an installation directory will exist containing the executable jar file, it's configuration files and a run script.
-
 ######Windows:
 ```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
@@ -34,6 +32,8 @@ At the end of the process, an installation directory will exist containing the e
 % cd AdminApiMonitor
 % ./install.sh # follow in-terminal instructions
 ```
+
+At the end of the process, an installation directory will exist containing the executable jar file, it's configuration files and a run script.
 
 ####Manual installation
 

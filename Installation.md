@@ -10,7 +10,7 @@ A minimal executable jar file installation consists of the jar file itself, thre
 
 #####Installer scripts
 
-The easiest way to bootstrap a working executable is to build from source by running one of the "installation scripts". They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/install.bat) and [non-Windows](/GigaSpaces-ProfessionalSerivces/AdminApiMonitor/install.sh).
+The easiest way to bootstrap a working executable is to build from source by running one of the "installation scripts". They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.bat) and [non-Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.sh).
 
 Both scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
 

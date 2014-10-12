@@ -43,10 +43,12 @@ Installing an executable jar file requires the following three configurations be
 
 Information about XAP grid setup and some other details are stored in a simple properties file. A well-documented example is available [here](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/properties/admin_api_simple.properties).
 
+Grid info should be passed to the executable as follows: `-Dproperties=/full/path/to/admin_api.properties`. (The name of the file is not important.)
+
 #####Metric output
 
-Metrics can be reported one metric at a time or in CSV mode (many metrics on one comma-separated line). If CSV mode is desired, the the -c param should be passed to the java virtual machine.
+Metrics can be reported one metric at a time or in CSV mode (many metrics on one comma-separated line). If CSV mode is desired, the the `-c` param should be passed to the java virtual machine.
 
-Alternatively, the output is [configured](http://logback.qos.ch/manual/configuration.html) using a logback appender. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats.
+Alternatively, the output is [configured](http://logback.qos.ch/manual/configuration.html) using a logback appender. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. In such a case the configuration should be passed to the executable as follows: `-Dlogback.configurationFile=/path/to/config.xml`. (The name of the file is not important.)
 
 Configuration for output to metrics databases like [Carbon](https://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) are available, as well.

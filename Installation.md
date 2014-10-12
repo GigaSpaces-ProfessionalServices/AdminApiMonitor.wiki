@@ -95,6 +95,16 @@ java -Dproperties=%MONITOR_DIR%\admin-api.properties -Dlog.file=%LOG_DIR%\monito
 
 ***Under construction***
 
+Follow steps 1-4 of the [Manual Installation] instructions, but instead download `AdminApiMonitor-1.0-mX-pu.jar`.
+
+#####Step 5: Update GSC_JAVA_OPTIONS environment variable
+
+Add the following directives to a script that get calls during GSC start-up: 
+
+```
+GSC_JAVA_OPTIONS="${GSC_JAVA_OPTIONS} -Dproperties=$CONF_DIR\admin-api.properties -Dlog.file=${CONF_DIR}\monitor.csv -Dlogback.configurationFile=${CONF_DIR}\logback-csv.xml -Daam.args=c"
+```
+
 ####Advanced configurations
 
 Configuration for distributed time series databases like [Carbon](http://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) is beyond the scope of this documentation. 

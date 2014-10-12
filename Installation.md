@@ -14,6 +14,8 @@ A minimal executable jar file installation consists of the jar file itself, thre
 
 Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
 
+At the end of the process, an installation directory will exist containing the executable jar file, it's configuration files and a run script.
+
 ######Windows:
 ```
 % git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
@@ -36,3 +38,7 @@ Installing an executable jar file requires the following three configurations be
 1. XAP grid info
 1. Metric output
 1. Alerts configuration (see issue [#40](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues/40))
+
+#####XAP grid info
+
+Information about XAP grid setup and some other details are stored in a simple properties file. An well-documented example is available [here](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/properties/admin_api_simple.properties).

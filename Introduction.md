@@ -6,7 +6,3 @@ Releases are available for download at [Cloudbees](https://repository-jasonnerot
 
 #####Versions 
 Versions take the form 1.0-mX where X corresponds to the Milestone number referenced on the Github [issues](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues) tracker. They are built against the [release_2 branch](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/tree/release_2).
-
-####Installation
-
-Instructions available [here]()

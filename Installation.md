@@ -6,7 +6,7 @@ The configuration is identical for jar file or Processing Unit runtimes.
 
 ###Executable jar file
 
-Installing an executable jar file requires the following three configurations: 
+Installing an executable jar file requires the following three configurations be provided: 
 
 1. XAP grid info
 1. Metric output

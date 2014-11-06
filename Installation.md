@@ -6,11 +6,9 @@ We describe the following means of setting up your GS Monitor installation:
 1. [Manual Installation](#manual-installation)
 1. [Advanced Configurations](#advanced-configurations)
 
-##Executable jar file deployment
+###Installer script
 
 A minimal executable jar file installation consists of the jar file itself, three configuration files, and a target directory into which log output will be deposited.
-
-###Installer script
 
 The easiest way to bootstrap a working executable is to build from source by running one of the interactive installer scripts. They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.bat) and [non-Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.sh).
 

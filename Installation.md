@@ -1,10 +1,9 @@
-AdminApiMonitor can be run in one of two ways: As a stand-alone executable jar file (java process) or as a managed [Processing Unit](http://docs.gigaspaces.com/xap100/the-processing-unit-overview.html).
+GS Monitor must be run as an executable jar file (java process).
 
-We describe the following means of setting up your Monitor installation:
+We describe the following means of setting up your GS Monitor installation:
 
 1. [Installer Script](#installer-script)
 1. [Manual Installation](#manual-installation)
-1. [Processing Unit Deployment](#processing-unit-deployment)
 1. [Advanced Configurations](#advanced-configurations)
 
 ##Executable jar file deployment
@@ -91,21 +90,6 @@ Either of these properties may alternatively be set in the properties file descr
 
 ```
 java -Dproperties=%MONITOR_DIR%\admin-api.properties -Dlog.file=%LOG_DIR%\monitor.csv -Dlogback.configurationFile=%MONITOR_DIR%\logback-csv.xml -jar AdminApiMonitor-1.0-mX-executable.jar -c
-```
-
-###Processing Unit deployment
-
-Individual configurations are identical for jar file or Processing Unit runtimes.
-
-(***Under construction***)
-
-Follow steps 1-4 of the [Manual Installation] instructions, but instead download `AdminApiMonitor-1.0-mX-pu.jar`.
-
-####Step 5: Update GSC_JAVA_OPTIONS environment variable
-
-Add the following directives to a script that get calls during GSC start-up: 
-```
-GSC_JAVA_OPTIONS="${GSC_JAVA_OPTIONS} -Dproperties=$CONF_DIR\admin-api.properties -Dlog.file=${CONF_DIR}\monitor.csv -Dlogback.configurationFile=${CONF_DIR}\logback-csv.xml -Daam.args=c"
 ```
 
 ####Advanced Configurations

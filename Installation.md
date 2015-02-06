@@ -1,34 +1,7 @@
 GS Monitor must be run as an executable jar file (java process).
 
-We describe the following means of setting up your GS Monitor installation:
-
-1. [Installer Script](#installer-script)
 1. [Manual Installation](#manual-installation)
 1. [Advanced Configurations](#advanced-configurations)
-
-###Installer script
-
-A minimal executable jar file installation consists of the jar file itself, three configuration files, and a target directory into which log output will be deposited.
-
-The easiest way to bootstrap a working executable is to build from source by running one of the interactive installer scripts. They are available in the root of the project directory for both [Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.bat) and [non-Windows](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/install.sh).
-
-Both Windows and non-Windows scripts require [Maven](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) and [XAP jar installation](http://docs.gigaspaces.com/xap100/maven-plugin.html#installation).
-
-#####Windows:
-```
-% git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
-% cd AdminApiMonitor
-% run install.bat :: Follow on-screen instructions.
-```
-
-#####Non-Windows (bash terminal):
-```
-% git clone https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor.git
-% cd AdminApiMonitor
-% ./install.sh # follow in-terminal instructions
-```
-
-At the end of the process, an installation directory will exist containing the executable jar file, it's configuration files and a run script.
 
 ###Manual installation
 
@@ -42,53 +15,11 @@ Production-quality versions have the name 1.0-mX where X is the milestone versio
 
 **Note:** Do not choose release version 1.0-m16. [It's versioned incorrectly.](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues/42)
 
-####Step 2: Provide JVM properties 
-
-Information about XAP grid setup and some other details are stored in a simple properties file. A well-documented example is available [here](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/properties/admin_api_simple.properties).
-
-Grid info should be passed to the executable as follows:
-
+####Step 2: Run it.
 ```
--Dproperties=/full/path/to/admin_api.properties
+java -jar AdminApiMonitor-1.0-mX-executable.jar
 ```
-(The name of the file is not important.)
-
-####Step 3: Configure the logger
-
-Metrics can be reported one metric at a time or in CSV mode (many metrics on one comma-separated line). If CSV mode is desired, the the `-c` param should be passed to the java virtual machine.
-
-The output format is always determined by a logback configuration file. [Logback configuration documentation is given here.](http://logback.qos.ch/manual/configuration.html)
-
-In non-CSV cases, the behavior of the appender may also be configured. Example configuration files are available for [email](/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-email.xml), [stdout](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-stdout.xml), or [CA Wily](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/logback/logback-wily.xml) formats. 
-
-Pass your file to the JVM as follows:
-```
--Dlogback.configurationFile=/path/to/config.xml`. 
-```
-(The name of the file is not important.)
-
-Configuration for output to metrics databases like [Carbon](https://graphite.readthedocs.org/en/latest/carbon-daemons.html) or [InfluxDB](http://influxdb.com) are available, as well.
-
-####Step 4: Configure alerts
-
-Alerts must be configured, even if they are not being used. Passing an [alerts configuration file](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/src/main/resources/alerts-config.xml) to the JVM is accomplished using the `alerts.config` property, which must point to a fully-qualified file path:
-```
--Dalerts.config=/full/path/to/alerts.xml
-```
-(The name of this file does not matter.)
-
-To enable alerts:
-```
--Dalerts.reporting=true
-```
-
-Either of these properties may alternatively be set in the properties file described in the [above](#step-2-provide-jvm-properties).
-
-####Step 5: Put it all in a run script
-
-```
-java -Dproperties=%MONITOR_DIR%\admin-api.properties -Dlog.file=%LOG_DIR%\monitor.csv -Dlogback.configurationFile=%MONITOR_DIR%\logback-csv.xml -jar AdminApiMonitor-1.0-mX-executable.jar -c
-```
+####Step 3: Follow onscreen instructions to set your options.
 
 ####Advanced Configurations
 

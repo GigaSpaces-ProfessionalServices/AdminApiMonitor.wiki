@@ -7,13 +7,9 @@ GS Monitor must be run as an executable jar file (java process).
 
 ####Step 1: Download the latest build
 
-Downloads are available at [this directory](https://repository-jasonnerothin.forge.cloudbees.com/release/com/gigaspaces/sbp/AdminApiMonitor/). 
-
-Production-quality versions have the name 1.0-mX where X is the milestone version tracked on the [issues page](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues). Download the milestone you wish (latest is usually the greatest). Be sure you are downloading the file named `AdminApiMonitor-1.0-mX-**executable**.jar`.
+The latest build is available [here](https://jasonnerothin.ci.cloudbees.com/job/AdminApiMonitor/28/com.gigaspaces.sbp$AdminApiMonitor/artifact/com.gigaspaces.sbp/AdminApiMonitor/1.0-SNAPSHOT/AdminApiMonitor-1.0-SNAPSHOT-executable.jar). 
 
 **Note:** We currently only build against a single version of XAP. Check [here](https://github.com/GigaSpaces-ProfessionalServices/AdminApiMonitor/blob/master/pom.xml#L10) for the version info. 
-
-**Note:** Do not choose release version 1.0-m16. [It's versioned incorrectly.](/GigaSpaces-ProfessionalServices/AdminApiMonitor/issues/42)
 
 ####Step 2: Run it.
 ```
